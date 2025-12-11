@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacitación Nocaima 2025 | Fortalecimiento Institucional</title>
+    
+    <!-- Tailwind CSS for Layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Styles for 3D and Glassmorphism */
+        :root {
+            --nocaima-green: #006837;
+            --nocaima-yellow: #FDB913;
+            --nocaima-blue: #009FE3;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #e0f2f1 0%, #a5d6a7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .btn-text {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* 3D Card Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 1.5rem;
+            box-shadow: 
+                0 10px 15px -3px rgba(0, 0, 0, 0.1), 
+                0 4px 6px -2px rgba(0, 0, 0, 0.05),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 20px 25px -5px rgba(0, 0, 0, 0.1), 
+                0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* 3D Buttons */
+        .btn-3d {
+            transition: all 0.1s;
+            box-shadow: 0px 5px 0px 0px rgba(0,0,0,0.2);
+            transform: translateY(0);
+        }
+
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0px 2px 0px 0px rgba(0,0,0,0.2);
+        }
+
+        .btn-3d:disabled {
+            box-shadow: none;
+            transform: translateY(3px);
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Navigation Nodes */
+        .nav-node {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .nav-node::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background-color: var(--nocaima-yellow);
+            transition: width 0.3s ease;
+        }
+
+        .nav-node:hover::after, .nav-node.active::after {
+            width: 80%;
+        }
+
+        .nav-node.active {
+            color: var(--nocaima-green);
+            font-weight: 800;
+            transform: scale(1.1);
+        }
+
+        /* Section Animation */
+        .section-content {
+            display: none;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navbar / Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-md border-b border-green-100">
+        <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-2 md:mb-0">
+                <!-- LOGO NOCAIMA -->
+                <div class="p-1">
+                    <img src="https://i.ibb.co/7t3wNFjN/ESCUDO-nocaima-300x300.png" alt="Escudo Alcaldía Nocaima" class="h-16 w-16 object-contain drop-shadow-md">
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-green-800 leading-tight">ALCALDÍA DE NOCAIMA 2025</h1>
+                    <p class="text-xs text-gray-500 font-semibold tracking-wide">PROGRAMA DE FORTALECIMIENTO INSTITUCIONAL</p>
+                </div>
+            </div>
+            <div class="text-right hidden md:block">
+                <p class="text-sm font-semibold text-gray-600">SST | Mónica Lesmes Flórez</p>
+            </div>
+        </div>
+        
+        <!-- Mind Map Navigation Bar -->
+        <nav class="bg-green-50 py-3 overflow-x-auto">
+            <div class="container mx-auto flex justify-center space-x-6 min-w-max px-4">
+                <div onclick="switchTab('intro')" id="tab-intro" class="nav-node active flex flex-col items-center p-2 text-gray-600 hover:text-green-700">
+                    <i class="fa-solid fa-circle-nodes text-xl mb-1"></i>
+                    <span class="text-sm font-semibold">Inicio & Objetivo</span>
+                </div>
+                <!-- Connector Line Simulation -->
+                <div class="hidden md:block w-8 h-px bg-green-300 self-center"></div>
+
+                <div onclick="switchTab('tema1')" id="tab-tema1" class="nav-node flex flex-col items-center p-2 text-gray-600 hover:text-green-700">
+                    <i class="fa-solid fa-users text-xl mb-1"></i>
+                    <span class="text-sm font-semibold">1. Trabajo en Equipo</span>
+                </div>
+
+                <div class="hidden md:block w-8 h-px bg-green-300 self-center"></div>
+
+                <div onclick="switchTab('tema2')" id="tab-tema2" class="nav-node flex flex-col items-center p-2 text-gray-600 hover:text-green-700">
+                    <i class="fa-solid fa-comments text-xl mb-1"></i>
+                    <span class="text-sm font-semibold">2. Comunicación</span>
+                </div>
+
+                <div class="hidden md:block w-8 h-px bg-green-300 self-center"></div>
+
+                <div onclick="switchTab('tema3')" id="tab-tema3" class="nav-node flex flex-col items-center p-2 text-gray-600 hover:text-green-700">
+                    <i class="fa-solid fa-heart text-xl mb-1"></i>
+                    <span class="text-sm font-semibold">3. Pertenencia</span>
+                </div>
+
+                <div class="hidden md:block w-8 h-px bg-yellow-400 self-center"></div>
+
+                <div onclick="switchTab('evaluacion')" id="tab-evaluacion" class="nav-node flex flex-col items-center p-2 text-yellow-600 hover:text-yellow-700">
+                    <i class="fa-solid fa-clipboard-check text-xl mb-1"></i>
+                    <span class="text-sm font-bold">Evaluación Final</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto px-4 py-8 max-w-5xl">
+
+        <!-- INTRODUCCIÓN -->
+        <section id="intro" class="section-content active">
+            <div class="glass-card p-8 md:p-12 text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-green-600 to-yellow-400"></div>
+                
+                <h2 class="text-3xl md:text-4xl font-extrabold text-green-800 mb-6">Trabajo en Equipo, Comunicación y Sentido de Pertenencia</h2>
+                
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-lg mb-8 max-w-2xl mx-auto text-left shadow-sm">
+                    <h3 class="text-lg font-bold text-yellow-800 mb-2">🎯 Objetivo del Mapa</h3>
+                    <p class="text-gray-700 text-lg">Fortalecer la comprensión de las habilidades necesarias para optimizar las relaciones laborales y el compromiso institucional.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mt-10">
+                    <div class="p-6 bg-white rounded-xl shadow-md border-t-4 border-blue-400 hover:shadow-lg transition">
+                        <i class="fa-solid fa-handshake text-4xl text-blue-500 mb-4"></i>
+                        <h4 class="font-bold text-lg mb-2">Colaboración</h4>
+                        <p class="text-sm text-gray-600">Unidos somos más fuertes.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-xl shadow-md border-t-4 border-green-500 hover:shadow-lg transition">
+                        <i class="fa-solid fa-bullhorn text-4xl text-green-600 mb-4"></i>
+                        <h4 class="font-bold text-lg mb-2">Asertividad</h4>
+                        <p class="text-sm text-gray-600">Expresión clara y respetuosa.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-xl shadow-md border-t-4 border-yellow-500 hover:shadow-lg transition">
+                        <i class="fa-solid fa-id-card text-4xl text-yellow-600 mb-4"></i>
+                        <h4 class="font-bold text-lg mb-2">Identidad</h4>
+                        <p class="text-sm text-gray-600">Orgullo por nuestra labor.</p>
+                    </div>
+                </div>
+
+                <button onclick="switchTab('tema1')" class="mt-12 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full shadow-lg btn-3d transform transition flex items-center mx-auto gap-2">
+                    Comenzar Recorrido <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- TEMA 1: TRABAJO EN EQUIPO -->
+        <section id="tema1" class="section-content">
+            <div class="flex flex-col gap-8">
+                
+                <!-- Claves -->
+                <div class="glass-card p-8 border-l-8 border-green-600">
+                    <h2 class="text-3xl font-bold text-green-800 mb-6 flex items-center gap-3">
+                        <span class="bg-green-100 text-green-700 p-2 rounded-lg text-2xl"><i class="fa-solid fa-users"></i></span>
+                        TEMA 1: Trabajo en Equipo
+                    </h2>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-white p-4 rounded-xl shadow border border-gray-100 hover:border-green-300 transition">
+                            <div class="text-green-500 text-xl mb-2"><i class="fa-solid fa-heart"></i></div>
+                            <h4 class="font-bold text-gray-800">1. Empatía</h4>
+                            <p class="text-sm text-gray-500">Colaborar entendiendo al otro.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow border border-gray-100 hover:border-green-300 transition">
+                            <div class="text-green-500 text-xl mb-2"><i class="fa-solid fa-bullseye"></i></div>
+                            <h4 class="font-bold text-gray-800">2. Metas</h4>
+                            <p class="text-sm text-gray-500">Compartir objetivos comunes.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow border border-gray-100 hover:border-green-300 transition">
+                            <div class="text-green-500 text-xl mb-2"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h4 class="font-bold text-gray-800">3. Ideas</h4>
+                            <p class="text-sm text-gray-500">Aportar soluciones creativas.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow border border-gray-100 hover:border-green-300 transition">
+                            <div class="text-green-500 text-xl mb-2"><i class="fa-solid fa-trophy"></i></div>
+                            <h4 class="font-bold text-gray-800">4. Logros</h4>
+                            <p class="text-sm text-gray-500">Reconocer el éxito ajeno.</p>
+                        </div>
+                    </div>
+
+                    <blockquote class="bg-green-50 border-l-4 border-green-500 italic text-gray-600 p-4 rounded-r my-6">
+                        "Nadie es tan fuerte como todos juntos."
+                    </blockquote>
+                </div>
+
+                <!-- Interactivo: Escenario -->
+                <div class="glass-card p-8 bg-gradient-to-br from-white to-gray-50">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4"><i class="fa-solid fa-gamepad text-green-600 mr-2"></i>Escenario Práctico</h3>
+                    <p class="mb-6 text-gray-700 text-lg"><strong>Situación:</strong> Se acerca la fecha límite para entregar el informe de gestión a la Gobernación. Un compañero de otra dependencia está retrasado porque su computador falló ayer. Tú ya terminaste tus tareas.</p>
+
+                    <div class="grid md:grid-cols-2 gap-4" id="scenario1-options">
+                        <button onclick="checkScenario(1, false, this)" class="btn-3d w-full text-left p-5 rounded-xl border-2 border-gray-200 bg-white hover:border-red-300 hover:bg-red-50 transition group">
+                            <span class="font-bold block mb-1 group-hover:text-red-700">Opción A:</span>
+                            <span class="text-sm text-gray-600">Te vas a casa puntual. Es responsabilidad de él haber tenido copias de seguridad.</span>
+                        </button>
+                        <button onclick="checkScenario(1, true, this)" class="btn-3d w-full text-left p-5 rounded-xl border-2 border-gray-200 bg-white hover:border-green-300 hover:bg-green-50 transition group">
+                            <span class="font-bold block mb-1 group-hover:text-green-700">Opción B:</span>
+                            <span class="text-sm text-gray-600">Le ofreces tu ayuda para digitar datos o revisar documentos y terminar juntos.</span>
+                        </button>
+                    </div>
+                    
+                    <div id="feedback-1" class="hidden mt-6 p-4 rounded-lg border"></div>
+                </div>
+
+                <!-- Reflexión y Link -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6">
+                        <h3 class="font-bold text-gray-800 mb-3"><i class="fa-solid fa-pen-fancy text-yellow-500 mr-2"></i>Actividad de Reflexión</h3>
+                        <label class="block text-sm text-gray-600 mb-2">¿Qué aporto yo al equipo desde mi cargo? <span class="text-red-500">*</span></label>
+                        <textarea id="textarea-tema1" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-400 focus:outline-none transition" rows="3" placeholder="Escribe tu reflexión aquí (obligatorio)..."></textarea>
+                        <p id="error-tema1" class="hidden text-red-500 text-sm mt-2 font-bold animate-pulse"><i class="fa-solid fa-circle-exclamation mr-1"></i> Por favor, completa este campo para continuar.</p>
+                    </div>
+                    <div class="glass-card p-6 flex flex-col justify-center items-center text-center bg-blue-50 border-blue-100">
+                        <i class="fa-solid fa-globe text-4xl text-blue-500 mb-3"></i>
+                        <h4 class="font-bold text-gray-800 mb-2">Investigación Externa</h4>
+                        <p class="text-sm text-gray-600 mb-4">Beneficios del Trabajo en Equipo en Entornos Institucionales.</p>
+                        <a href="https://mng.mincultura.gov.co/ministerio/recursos-humanos/Documents/GESTI%C3%93N%20DEL%20CONOCIMIENTO/2022/Capacitaci%C3%B3n%20Trabajo%20en%20Equipo.pdf" target="_blank" class="text-blue-600 font-bold hover:underline text-sm">Leer artículo <i class="fa-solid fa-external-link-alt ml-1"></i></a>
+                    </div>
+                </div>
+
+                <div class="text-right">
+                    <button onclick="validateAndNext('tema1', 'tema2')" class="bg-gray-800 text-white px-6 py-2 rounded-full hover:bg-gray-700 transition">Siguiente Tema <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEMA 2: COMUNICACIÓN ASERTIVA -->
+        <section id="tema2" class="section-content">
+            <div class="flex flex-col gap-8">
+                
+                <div class="glass-card p-8 border-l-8 border-blue-500">
+                    <h2 class="text-3xl font-bold text-blue-800 mb-6 flex items-center gap-3">
+                        <span class="bg-blue-100 text-blue-700 p-2 rounded-lg text-2xl"><i class="fa-solid fa-comments"></i></span>
+                        TEMA 2: Comunicación Asertiva
+                    </h2>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600 text-xl"><i class="fa-solid fa-ear-listen"></i></div>
+                            <h4 class="font-bold">1. Escucha Activa</h4>
+                            <p class="text-xs text-gray-500 mt-2">Atención plena al interlocutor.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600 text-xl"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                            <h4 class="font-bold">2. Respeto</h4>
+                            <p class="text-xs text-gray-500 mt-2">Expresión sin agresión.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600 text-xl"><i class="fa-solid fa-glasses"></i></div>
+                            <h4 class="font-bold">3. Claridad</h4>
+                            <p class="text-xs text-gray-500 mt-2">Mensajes directos y empáticos.</p>
+                        </div>
+                    </div>
+
+                    <blockquote class="bg-blue-50 border-l-4 border-blue-500 italic text-gray-600 p-4 rounded-r my-6">
+                        "Hablar con respeto abre más puertas que gritar razones."
+                    </blockquote>
+                </div>
+
+                <!-- Nodo Desplegable (Details/Summary) -->
+                <div class="glass-card p-1">
+                    <details class="group">
+                        <summary class="flex justify-between items-center font-bold cursor-pointer list-none bg-white p-6 rounded-xl shadow-sm hover:bg-gray-50 transition">
+                            <span class="flex items-center gap-3 text-lg text-gray-700">
+                                <i class="fa-solid fa-scale-balanced text-purple-500"></i> Comparación de Estilos de Comunicación
+                            </span>
+                            <span class="transition group-open:rotate-180">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </span>
+                        </summary>
+                        <div class="text-gray-600 p-6 bg-gray-50 border-t border-gray-200 animate-fadeIn">
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="p-4 bg-red-100 rounded-lg">
+                                    <h5 class="font-bold text-red-800 mb-2">Pasiva</h5>
+                                    <p class="text-sm">Evita el conflicto, no expresa deseos. Genera frustración interna.</p>
+                                </div>
+                                <div class="p-4 bg-orange-100 rounded-lg">
+                                    <h5 class="font-bold text-orange-800 mb-2">Agresiva</h5>
+                                    <p class="text-sm">Impone, grita, no escucha. Genera rechazo y miedo.</p>
+                                </div>
+                                <div class="p-4 bg-green-100 rounded-lg">
+                                    <h5 class="font-bold text-green-800 mb-2">Asertiva</h5>
+                                    <p class="text-sm">Firme pero amable. Expresa necesidades respetando a los demás.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Interactivo: Escenario -->
+                <div class="glass-card p-8 bg-gradient-to-br from-white to-gray-50">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4"><i class="fa-solid fa-gamepad text-blue-600 mr-2"></i>Escenario Práctico</h3>
+                    <p class="mb-6 text-gray-700 text-lg"><strong>Situación:</strong> Un ciudadano llega muy alterado reclamando que su trámite no ha salido. Te grita frente a todos.</p>
+
+                    <div class="grid md:grid-cols-3 gap-4" id="scenario2-options">
+                        <button onclick="checkScenario(2, false, this, 'agresivo')" class="btn-3d w-full text-left p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-red-300 hover:bg-red-50 transition group">
+                            <span class="font-bold block mb-1 group-hover:text-red-700">Opción A:</span>
+                            <span class="text-sm text-gray-600">Le gritas de vuelta exigiendo respeto y llamas a seguridad inmediatamente.</span>
+                        </button>
+                        <button onclick="checkScenario(2, false, this, 'pasivo')" class="btn-3d w-full text-left p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-orange-300 hover:bg-orange-50 transition group">
+                            <span class="font-bold block mb-1 group-hover:text-orange-700">Opción B:</span>
+                            <span class="text-sm text-gray-600">Bajas la cabeza, te quedas callado y esperas a que termine de gritar para ver si se va.</span>
+                        </button>
+                        <button onclick="checkScenario(2, true, this)" class="btn-3d w-full text-left p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-blue-300 hover:bg-blue-50 transition group">
+                            <span class="font-bold block mb-1 group-hover:text-blue-700">Opción C:</span>
+                            <span class="text-sm text-gray-600">Mantienes la calma, esperas una pausa y dices: "Entiendo su molestia, señor. Si baja la voz, podré ayudarle mejor".</span>
+                        </button>
+                    </div>
+                    
+                    <div id="feedback-2" class="hidden mt-6 p-4 rounded-lg border"></div>
+                </div>
+
+                <!-- Autoevaluación -->
+                <div class="glass-card p-6">
+                    <h3 class="font-bold text-gray-800 mb-3"><i class="fa-solid fa-clipboard-question text-purple-500 mr-2"></i>Autoevaluación</h3>
+                    <label class="block text-sm text-gray-600 mb-2">Piensa en una situación reciente... ¿Cómo actuaste? ¿Qué podrías mejorar? <span class="text-red-500">*</span></label>
+                    <textarea id="textarea-tema2" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none transition" rows="2" placeholder="Nota personal (obligatorio)..."></textarea>
+                    <p id="error-tema2" class="hidden text-red-500 text-sm mt-2 font-bold animate-pulse"><i class="fa-solid fa-circle-exclamation mr-1"></i> Por favor, completa este campo para continuar.</p>
+                </div>
+
+                <div class="text-right">
+                    <button onclick="validateAndNext('tema2', 'tema3')" class="bg-gray-800 text-white px-6 py-2 rounded-full hover:bg-gray-700 transition">Siguiente Tema <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEMA 3: SENTIDO DE PERTENENCIA -->
+        <section id="tema3" class="section-content">
+            <div class="flex flex-col gap-8">
+                
+                <div class="glass-card p-8 border-l-8 border-yellow-500">
+                    <h2 class="text-3xl font-bold text-yellow-800 mb-6 flex items-center gap-3">
+                        <span class="bg-yellow-100 text-yellow-700 p-2 rounded-lg text-2xl"><i class="fa-solid fa-building"></i></span>
+                        TEMA 3: Sentido de Pertenencia
+                    </h2>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-yellow-200 text-yellow-800 flex items-center justify-center font-bold mr-4">1</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Orgullo Institucional</h4>
+                                <p class="text-sm text-gray-600">Reconocer el valor de trabajar para Nocaima.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-yellow-200 text-yellow-800 flex items-center justify-center font-bold mr-4">2</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Respeto por el lugar</h4>
+                                <p class="text-sm text-gray-600">Cuidar los recursos y las instalaciones.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-yellow-200 text-yellow-800 flex items-center justify-center font-bold mr-4">3</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Compromiso y Ejemplo</h4>
+                                <p class="text-sm text-gray-600">Ser embajadores de la alcaldía dentro y fuera.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <blockquote class="bg-yellow-50 border-l-4 border-yellow-500 italic text-gray-600 p-4 rounded-r my-6">
+                        "Sentir orgullo por lo que haces es el primer paso para hacerlo bien."
+                    </blockquote>
+                </div>
+
+                <!-- Interactivo: Escenario -->
+                <div class="glass-card p-8 bg-gradient-to-br from-white to-gray-50">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4"><i class="fa-solid fa-gamepad text-yellow-600 mr-2"></i>Escenario Práctico</h3>
+                    <p class="mb-6 text-gray-700 text-lg"><strong>Situación:</strong> Vas caminando por el pasillo y ves un papel tirado en el suelo cerca de la entrada principal.</p>
+
+                    <div class="grid md:grid-cols-2 gap-4" id="scenario3-options">
+                        <button onclick="checkScenario(3, true, this)" class="btn-3d w-full text-left p-5 rounded-xl border-2 border-gray-200 bg-white hover:border-yellow-400 hover:bg-yellow-50 transition group">
+                            <span class="font-bold block mb-1 group-hover:text-yellow-700">Opción A:</span>
+                            <span class="text-sm text-gray-600">Lo recoges y lo botas a la basura, aunque no lo hayas tirado tú. La imagen de la alcaldía es tarea de todos.</span>
+                        </button>
+                        <button onclick="checkScenario(3, false, this)" class="btn-3d w-full text-left p-5 rounded-xl border-2 border-gray-200 bg-white hover:border-gray-400 hover:bg-gray-100 transition group">
+                            <span class="font-bold block mb-1 group-hover:text-gray-800">Opción B:</span>
+                            <span class="text-sm text-gray-600">Lo ignoras. Hay personal de aseo contratado para eso.</span>
+                        </button>
+                    </div>
+                    
+                    <div id="feedback-3" class="hidden mt-6 p-4 rounded-lg border"></div>
+                </div>
+
+                <!-- Reflexión y Link -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6">
+                        <h3 class="font-bold text-gray-800 mb-3"><i class="fa-solid fa-user-check text-green-500 mr-2"></i>Mi Compromiso</h3>
+                        <label class="block text-sm text-gray-600 mb-2">Completa la frase: "Me siento parte de la Alcaldía cuando..." <span class="text-red-500">*</span></label>
+                        <textarea id="textarea-tema3" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-yellow-400 focus:outline-none transition" rows="3" placeholder="Escribe tu compromiso (obligatorio)..."></textarea>
+                        <p id="error-tema3" class="hidden text-red-500 text-sm mt-2 font-bold animate-pulse"><i class="fa-solid fa-circle-exclamation mr-1"></i> Por favor, completa este campo para continuar.</p>
+                    </div>
+                    <div class="glass-card p-6 flex flex-col justify-center items-center text-center bg-yellow-50 border-yellow-100">
+                        <i class="fa-solid fa-seedling text-4xl text-yellow-600 mb-3"></i>
+                        <h4 class="font-bold text-gray-800 mb-2">Cultura Organizacional</h4>
+                        <p class="text-sm text-gray-600 mb-4">Estrategias para Fomentar el Sentido de Pertenencia.</p>
+                        <a href="https://www.youtube.com/watch?v=rr_VKyWX9WQ" target="_blank" class="text-yellow-700 font-bold hover:underline text-sm">Ver Video <i class="fa-solid fa-external-link-alt ml-1"></i></a>
+                    </div>
+                </div>
+
+                <div class="text-right">
+                    <button onclick="validateAndNext('tema3', 'evaluacion')" class="bg-yellow-500 text-white px-8 py-3 rounded-full shadow-lg hover:bg-yellow-600 transition text-lg font-bold animate-pulse">Ir a la Evaluación Final <i class="fa-solid fa-star ml-1"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVALUACIÓN FINAL -->
+        <section id="evaluacion" class="section-content">
+            <div class="glass-card p-8 md:p-12 relative">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-extrabold text-gray-800 mb-2">Evaluación de Conocimientos</h2>
+                    <p class="text-gray-500">Responde las 10 preguntas. Cada acierto suma 10 puntos.</p>
+                    <div class="w-20 h-1 bg-yellow-400 mx-auto mt-4 rounded"></div>
+                </div>
+
+                <form id="quizForm" class="space-y-8">
+                    <!-- Questions generated dynamically or static here. Doing static for control -->
+                    
+                    <!-- Q1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <p class="font-bold text-lg mb-4 text-gray-800">1. ¿Cuál es el objetivo principal de esta capacitación?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q1" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>Aprender a archivar documentos físicos.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q1" value="10" class="form-radio h-5 w-5 text-green-600">
+                                <span>Fortalecer las relaciones laborales y el compromiso institucional.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q1" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>Reducir el horario de atención al público.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <p class="font-bold text-lg mb-4 text-gray-800">2. ¿Qué actitud es clave para el Trabajo en Equipo?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q2" value="10" class="form-radio h-5 w-5 text-green-600">
+                                <span>Colaborar con empatía.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q2" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>Competir para destacar individualmente.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q2" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>Ignorar a los compañeros nuevos.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <p class="font-bold text-lg mb-4 text-gray-800">3. Complete la frase: "Nadie es tan fuerte como..."</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q3" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>...el alcalde.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q3" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>...el sistema.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q3" value="10" class="form-radio h-5 w-5 text-green-600">
+                                <span>...todos juntos.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <p class="font-bold text-lg mb-4 text-gray-800">4. La "Escucha Activa" significa:</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q4" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>Oír ruidos de fondo.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q4" value="10" class="form-radio h-5 w-5 text-green-600">
+                                <span>Escuchar para entender, no solo para responder.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q4" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>Interrumpir apenas tenga una idea.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <p class="font-bold text-lg mb-4 text-gray-800">5. ¿Qué estilo de comunicación es el ideal?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q5" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>Agresivo (Gritar para imponerse).</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q5" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>Pasivo (Callar para evitar problemas).</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q5" value="10" class="form-radio h-5 w-5 text-green-600">
+                                <span>Asertivo (Respeto y claridad).</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <p class="font-bold text-lg mb-4 text-gray-800">6. Cuidar los recursos de la oficina demuestra:</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q6" value="10" class="form-radio h-5 w-5 text-green-600">
+                                <span>Sentido de Pertenencia.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q6" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>Tacañería.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q6" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>Comunicación Pasiva.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <p class="font-bold text-lg mb-4 text-gray-800">7. ¿Quién es la profesional mencionada a cargo de SST?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q7" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>María López.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q7" value="10" class="form-radio h-5 w-5 text-green-600">
+                                <span>Mónica Lesmes Flórez.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q7" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>Andrea Guzmán.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <p class="font-bold text-lg mb-4 text-gray-800">8. Complete: "Sentir orgullo por lo que haces es el primer paso para..."</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q8" value="10" class="form-radio h-5 w-5 text-green-600">
+                                <span>...hacerlo bien.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q8" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>...cobrar más.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q8" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>...descansar.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <p class="font-bold text-lg mb-4 text-gray-800">9. ¿Cuál es el año de esta capacitación?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q9" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>2024.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q9" value="10" class="form-radio h-5 w-5 text-green-600">
+                                <span>2025.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q9" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>2026.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <p class="font-bold text-lg mb-4 text-gray-800">10. Mensaje Final: "Cuando cada uno hace su parte con compromiso..."</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q10" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>...termina su turno.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q10" value="10" class="form-radio h-5 w-5 text-green-600">
+                                <span>...el equipo logra grandes cosas.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                                <input type="radio" name="q10" value="0" class="form-radio h-5 w-5 text-green-600">
+                                <span>...el jefe está feliz.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="text-center pt-8">
+                        <button type="button" onclick="submitQuiz()" class="btn-3d bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-12 rounded-full text-xl shadow-xl transition transform hover:scale-105">
+                            Finalizar y Calificar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- RESULTADOS -->
+        <section id="resultados" class="hidden mt-8 text-center animate-fadeIn">
+            <div class="glass-card p-10 border-t-8 border-green-500">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Resultados de la Evaluación</h2>
+                <div class="text-6xl font-extrabold text-green-600 mb-4" id="score-display">0/100</div>
+                <p id="result-message" class="text-xl text-gray-600 mb-8"></p>
+
+                <div class="flex flex-col md:flex-row justify-center gap-6" id="action-buttons">
+                    <button onclick="resetQuiz()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-8 rounded-full shadow transition">
+                        <i class="fa-solid fa-rotate-right mr-2"></i> Repetir Cuestionario
+                    </button>
+                    
+                    <a href="https://registro-nocal.netlify.app/" target="_blank" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition animate-pulse flex items-center justify-center">
+                        <i class="fa-solid fa-signature mr-2"></i> FIRMAR ASISTENCIA
+                    </a>
+                </div>
+            </div>
+            
+            <div id="final-quote" class="mt-12 text-center hidden">
+                <div class="inline-block bg-green-800 text-white px-8 py-4 rounded-xl shadow-2xl transform -rotate-1">
+                    <p class="text-xl font-serif italic">"Cuando cada uno hace su parte con compromiso, el equipo logra grandes cosas"</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-12 text-center text-sm">
+        <p class="font-bold">Alcaldía de Nocaima - Cundinamarca</p>
+        <p class="mt-1 opacity-75">Área de Seguridad y Salud en el Trabajo | Mónica Lesmes Flórez</p>
+        <p class="mt-4 text-xs opacity-50">&copy; 2025 Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- NAVIGATION & VALIDATION ---
+        
+        function switchTab(tabId) {
+            // General function to switch tabs (for Nav Bar use)
+            // Ideally we might want to restrict this too, but for simplicity we keep it open 
+            // so users can review previous sections.
+            changeSection(tabId);
+        }
+
+        function validateAndNext(currentStep, nextStep) {
+            let isValid = true;
+            let textareaId = '';
+            let errorId = '';
+
+            // Determine which textarea to validate based on current step
+            if (currentStep === 'tema1') {
+                textareaId = 'textarea-tema1';
+                errorId = 'error-tema1';
+            } else if (currentStep === 'tema2') {
+                textareaId = 'textarea-tema2';
+                errorId = 'error-tema2';
+            } else if (currentStep === 'tema3') {
+                textareaId = 'textarea-tema3';
+                errorId = 'error-tema3';
+            }
+
+            // Check if textarea exists and is filled
+            if (textareaId) {
+                const textValue = document.getElementById(textareaId).value.trim();
+                const errorMsg = document.getElementById(errorId);
+
+                if (textValue === '') {
+                    isValid = false;
+                    errorMsg.classList.remove('hidden');
+                    // Scroll to error for better UX
+                    errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    errorMsg.classList.add('hidden');
+                }
+            }
+
+            if (isValid) {
+                changeSection(nextStep);
+            }
+        }
+
+        function changeSection(tabId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Deactivate all nav nodes
+            document.querySelectorAll('.nav-node').forEach(el => {
+                el.classList.remove('active');
+                el.classList.remove('text-green-700');
+                el.classList.remove('text-yellow-700');
+            });
+
+            // Show selected section
+            document.getElementById(tabId).classList.add('active');
+            
+            // Activate nav node
+            const activeNode = document.getElementById('tab-' + tabId);
+            if(activeNode) activeNode.classList.add('active');
+            
+            // Scroll to top of container
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- SCENARIO LOGIC ---
+        function checkScenario(scenarioId, isCorrect, btnElement, type = '') {
+            const feedbackDiv = document.getElementById(`feedback-${scenarioId}`);
+            const parentDiv = document.getElementById(`scenario${scenarioId}-options`);
+            const buttons = parentDiv.querySelectorAll('button');
+
+            // Disable all buttons in this scenario
+            buttons.forEach(btn => btn.disabled = true);
+
+            feedbackDiv.classList.remove('hidden');
+            feedbackDiv.classList.remove('bg-green-100', 'border-green-400', 'text-green-800', 'bg-red-100', 'border-red-400', 'text-red-800', 'bg-orange-100', 'border-orange-400', 'text-orange-800');
+
+            if (isCorrect) {
+                // Style Feedback Correct
+                feedbackDiv.classList.add('bg-green-100', 'border', 'border-green-400', 'text-green-800');
+                feedbackDiv.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-2xl"></i>
+                        <div>
+                            <p class="font-bold">¡Excelente elección!</p>
+                            <p class="text-sm">Esta acción demuestra profesionalismo y construye un ambiente laboral positivo.</p>
+                        </div>
+                    </div>`;
+                
+                // Highlight button
+                btnElement.classList.remove('bg-white');
+                btnElement.classList.add('bg-green-200', 'border-green-500');
+                
+                // Mini Confetti
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+
+            } else {
+                // Style Feedback Incorrect
+                let explanation = "Esta acción no contribuye al bienestar del equipo ni a la imagen institucional.";
+                let colorClass = 'bg-red-100';
+                let borderClass = 'border-red-400';
+                let textClass = 'text-red-800';
+
+                if(type === 'pasivo') {
+                    explanation = "La pasividad permite que los conflictos escalen y genera frustración interna.";
+                    colorClass = 'bg-orange-100';
+                    borderClass = 'border-orange-400';
+                    textClass = 'text-orange-800';
+                } else if (type === 'agresivo') {
+                    explanation = "Responder con agresión solo empeora la situación y daña la imagen de la Alcaldía.";
+                }
+
+                feedbackDiv.classList.add(colorClass, 'border', borderClass, textClass);
+                feedbackDiv.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-xmark text-2xl"></i>
+                        <div>
+                            <p class="font-bold">Opción Incorrecta</p>
+                            <p class="text-sm">${explanation}</p>
+                        </div>
+                    </div>`;
+                
+                // Highlight button
+                btnElement.classList.remove('bg-white');
+                btnElement.classList.add('bg-red-100', 'border-red-500');
+            }
+        }
+
+        // --- QUIZ LOGIC ---
+        function submitQuiz() {
+            const form = document.getElementById('quizForm');
+            const formData = new FormData(form);
+            let score = 0;
+            let answeredCount = 0;
+            const totalQuestions = 10;
+
+            // Calculate Score
+            for(let pair of formData.entries()) {
+                score += parseInt(pair[1]);
+                answeredCount++;
+            }
+
+            // Validation
+            if(answeredCount < totalQuestions) {
+                alert("Por favor, responde las 10 preguntas antes de finalizar.");
+                return;
+            }
+
+            // Hide Quiz, Show Results
+            document.getElementById('evaluacion').style.display = 'none';
+            const resultsSection = document.getElementById('resultados');
+            resultsSection.classList.remove('hidden');
+            
+            // Update Text
+            const scoreDisplay = document.getElementById('score-display');
+            const msgDisplay = document.getElementById('result-message');
+            
+            // Animation for score counting
+            let currentScore = 0;
+            const interval = setInterval(() => {
+                scoreDisplay.innerText = `${currentScore} / 100`;
+                if(currentScore >= score) {
+                    clearInterval(interval);
+                    finalizeResults(score);
+                }
+                currentScore++;
+            }, 20);
+        }
+
+        function finalizeResults(score) {
+            const msgDisplay = document.getElementById('result-message');
+            const finalQuote = document.getElementById('final-quote');
+
+            if (score === 100) {
+                msgDisplay.innerHTML = "¡PERFECTO! Has demostrado un gran compromiso y conocimiento.<br>Eres un ejemplo para la Alcaldía de Nocaima.";
+                finalQuote.classList.remove('hidden');
+                
+                // Big Celebration
+                var duration = 5 * 1000;
+                var animationEnd = Date.now() + duration;
+                var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+                var randomInRange = (min, max) => Math.random() * (max - min) + min;
+
+                var interval = setInterval(function() {
+                    var timeLeft = animationEnd - Date.now();
+
+                    if (timeLeft <= 0) {
+                        return clearInterval(interval);
+                    }
+
+                    var particleCount = 50 * (timeLeft / duration);
+                    confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                    confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+                }, 250);
+
+            } else if (score >= 60) {
+                msgDisplay.innerText = "¡Buen trabajo! Has aprobado la capacitación.";
+            } else {
+                msgDisplay.innerText = "Has completado la evaluación. Recuerda repasar los temas para fortalecer tu compromiso.";
+            }
+
+            // Unlock Buttons (Logic: Always show Sign Attendance if quiz is completed)
+            // Scroll to results
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            document.getElementById('quizForm').reset();
+            document.getElementById('resultados').classList.add('hidden');
+            document.getElementById('evaluacion').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
